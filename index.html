@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miragem Apps — loja experimental (apps ruins) via GitHub</title>
 <meta name="description" content="Loja experimental do Miragem: Doom NDK e Miragem NDK. Apps ruins/PoC via GitHub, root+superroot, sem DRM.">
+<link rel="icon" href="channel/images/icon_focus_fhd.png">
 <style>
   :root{
     --board:#0c1411; --panel:#12201a; --panel2:#172a22; --ink:#f0ead8;
@@ -315,7 +316,8 @@
     document.getElementById("m-title").textContent = "Instalar " + (a.name || a.id);
     document.getElementById("m-download").href = pkgUrl;
     document.getElementById("m-body").innerHTML =
-      '<div class="mini-warn"><strong>App ruim/experimental.</strong> '+esc(a.warning || "")+'</div>' +
+      '<div class="mini-warn"><strong>App RUIM/experimental (PoC).</strong> '+esc(a.warning || "")+'</div>' +
+      '<p style="margin:10px 0 0"><strong>Descrição:</strong> '+esc(a.description || "")+'</p>' +
       '<h4>Baixar do GitHub</h4>' +
       '<p>Baixe o ZIP <code>'+esc(a.package)+'</code> (MD5 <code>'+esc(a.md5||"—")+'</code>) ou deixe a Loja baixar sozinha:</p>' +
       '<div class="cmd"><code>curl -LO "'+esc(pkgUrl)+'"</code><button class="copy" type="button" data-copy="'+esc(pkgUrl)+'">copiar URL</button></div>' +
