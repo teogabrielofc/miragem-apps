@@ -1,0 +1,70 @@
+name: Sugerir / propor novo app
+description: Proponha um app para o catálogo (o caminho normal é abrir um Pull Request)
+title: "[app] "
+labels: ["app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Prefere enviar direto?** Abra um Pull Request seguindo o
+        [CONTRIBUTING.md](https://github.com/teogabrielofc/miragem-apps/blob/main/CONTRIBUTING.md)
+        e um dos templates em `.github/PULL_REQUEST_TEMPLATE/`.
+
+        **Aviso:** apps rodam com **root + superroot** na TV. Nada de DRM,
+        assinatura, firmware, flash/MTD/U-Boot, malware ou burla de terceiros.
+  - type: input
+    id: app_id
+    attributes:
+      label: id sugerido
+      description: "Somente [A-Za-z0-9._-], 1 a 63 caracteres; único no index.json"
+      placeholder: meuapp
+    validations:
+      required: true
+  - type: input
+    id: name_version
+    attributes:
+      label: Nome e versão
+      placeholder: "Meu App 0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: Onde o ZIP vai ficar?
+      options:
+        - Hospedado neste repo (packages/<algo>.zip) — abrirei PR com o ZIP
+        - No meu próprio repo/release (URL HTTPS externa) — abrirei PR com a URL
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo (kind)
+      options:
+        - "app — app Roku normal (sem ndk_app_path)"
+        - "ndk — NDK (manifest tem ndk_app_path)"
+    validations:
+      required: true
+  - type: input
+    id: source_license
+    attributes:
+      label: Fonte / licença
+      description: Link do código-fonte e licença (ou justificativa se binário fechado)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição e avisos
+      description: O que o app faz, o que não funciona, por que é experimental/PoC/ruim, riscos de root
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Segurança
+      options:
+        - label: O app não contém DRM/assinatura/firmware/flash/MTD/U-Boot/burla de terceiros nem malware.
+          required: true
+        - label: Tenho direito de distribuir o app e seus binários/assets.
+          required: true
+        - label: Entendo que o app roda com root+superroot e que o maintainer pode recusar/remover.
+          required: true

@@ -1,0 +1,56 @@
+name: Bug / problema no catálogo ou em app
+description: Reporte erro no index.json, validação, download, instalação ou comportamento de um app
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Aviso:** os apps são experimentais/PoC e rodam com **root + superroot**
+        na TV. Não publique credenciais, dados pessoais, exploits funcionais ou
+        payloads maliciosos.
+  - type: input
+    id: app_id
+    attributes:
+      label: App / id afetado
+      placeholder: doom
+  - type: input
+    id: version
+    attributes:
+      label: Versão e origem
+      description: versão no index.json e se o ZIP é local (packages/) ou URL externa
+  - type: dropdown
+    id: where
+    attributes:
+      label: Onde ocorreu o problema?
+      options:
+        - Validação local (`tools/validate_repo.py`) ou CI
+        - Loja do Miragem / download do ZIP
+        - Instalação via `apps.sh install`
+        - Execução do app na TV
+        - Remoção/restauração do slot (`remove`/`restore`)
+        - Documentação / contribuição
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Esperado vs. aconteceu
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Modelo/firmware da TV, versão do Miragem, saída do validador etc.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / saída (sem dados sensíveis)
+      render: shell

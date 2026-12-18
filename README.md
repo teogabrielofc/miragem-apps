@@ -24,6 +24,47 @@ seguro** (tema/screensaver, ex. `696778` → `696778mir`) ou você escolhe **um 
 que já existe** no seletor de slot (ex. `dev`); o slot é retagado em RAM e
 restaurado em `remove`/`restore`. Nada é gravado em partição/flash.
 
+## Contribuir / adicionar seu app via PR
+
+Você pode contribuir com apps próprios via **Pull Request** neste repositório
+(`https://github.com/teogabrielofc/miragem-apps`, branch `main`). Leia o
+**[CONTRIBUTING.md](CONTRIBUTING.md)**, o schema em
+**[docs/APP-SCHEMA.md](docs/APP-SCHEMA.md)** e escolha **um** template de PR em
+`.github/PULL_REQUEST_TEMPLATE/` (adicione `?template=<arquivo>` à URL do PR ou
+copie o arquivo):
+
+| Tipo de PR | Template | Resumo |
+|---|---|---|
+| **App hospedado aqui** (interno) | [`novo_app_interno.md`](https://github.com/teogabrielofc/miragem-apps/blob/main/.github/PULL_REQUEST_TEMPLATE/novo_app_interno.md) | ZIP em `packages/<algo>.zip` + entrada no `index.json` com `url` relativa `packages/<algo>.zip`; `size`/`md5` corretos; manifest na raiz com `title=` e `ndk_app_path` se `kind: "ndk"` |
+| **App no repo do autor** (externo) | [`app_externo_url.md`](https://github.com/teogabrielofc/miragem-apps/blob/main/.github/PULL_REQUEST_TEMPLATE/app_externo_url.md) | Sem ZIP aqui: `url` **HTTPS absoluta** direta para o ZIP (raw/releases/Pages do autor), com CORS `Access-Control-Allow-Origin: *`; disponibilidade é do autor e o maintainer pode recusar URLs suspeitas |
+| **Atualizar app existente** | [`atualizar_app.md`](https://github.com/teogabrielofc/miragem-apps/blob/main/.github/PULL_REQUEST_TEMPLATE/atualizar_app.md) | Bump de `version`, novo ZIP/URL, `size`/`md5`, descrição/avisos; mantenha o `id` |
+| **Corrigir / remover / deslistar** | [`correcao_remocao.md`](https://github.com/teogabrielofc/miragem-apps/blob/main/.github/PULL_REQUEST_TEMPLATE/correcao_remocao.md) | Corrige metadado/hash/URL ou remove do `index.json`/`packages/`, com motivo; segurança sem exploit público |
+
+Regras rápidas: `id` único com regex `^[A-Za-z0-9._-]{1,63}$`; `name`,
+`description` (experimental/PoC/ruim), `warning` (root+superroot e riscos),
+`version`, `kind` (`ndk` só com `ndk_app_path` no manifest; senão `app`),
+`target: "auto"` (ou alvo seguro justificado), `experimental` e `requires_root`
+são obrigatórios. Apps rodam com **root + superroot** na TV: **proibido**
+DRM/assinatura, firmware, flash/MTD/U-Boot, burla de terceiros, malware ou
+substituir slots de sistema. Nada de site/página estática (`index.html`) nem
+mexer em `packages/doom.zip` / `packages/miragem-ndk.zip` em PR de app novo.
+
+Valide localmente antes de abrir o PR (Python 3 stdlib, sem dependências):
+
+```sh
+python3 tools/validate_repo.py
+# opcional: simula a checagem de diff do PR
+python3 tools/validate_repo.py --check-pr --base origin/main
+```
+
+O CI ([`.github/workflows/validate.yml`](.github/workflows/validate.yml)) roda
+o validador em todo `pull_request`, em `push` na `main` e manualmente
+(`workflow_dispatch`), com `contents: read`: confere schema/hashes/segurança
+dos ZIPs locais e a coerência do diff. **Limitação:** URLs externas não são
+baixadas nem validadas pelo CI (disponibilidade/CORS/conteúdo são revisão
+manual do autor e do maintainer). Issues também podem ser abertas pelos
+templates em `.github/ISSUE_TEMPLATE/`.
+
 ## Como instalar
 
 ### 1) Pela Loja do Miragem (gerenciador na TV, porta 8090)
@@ -93,6 +134,12 @@ channel/                   canal Roku BrightScript "Miragem Apps" (fonte + dist)
   components/AppsStoreScene.*, AppsRow.*, AppsStoreTask.*
   images/                  bg, logo, ícones, splash
   dist/miragem-apps-channel.zip
+CONTRIBUTING.md            como contribuir via PR (interno/externo/atualizar/corrigir)
+docs/APP-SCHEMA.md         schema do index.json e requisitos de manifest/ZIP
+tools/validate_repo.py     validador local/CI (Python 3 stdlib)
+.github/workflows/validate.yml  CI: valida index.json, packages/ e diff do PR
+.github/PULL_REQUEST_TEMPLATE/  templates de PR diferenciados
+.github/ISSUE_TEMPLATE/    templates de issue (novo app, bug, segurança)
 ```
 
 ## Limites e riscos

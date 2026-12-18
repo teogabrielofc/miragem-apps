@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribuir com um app (Pull Request)
+    url: https://github.com/teogabrielofc/miragem-apps/blob/main/CONTRIBUTING.md
+    about: Leia o CONTRIBUTING.md e abra um PR usando um dos templates em .github/PULL_REQUEST_TEMPLATE/.
+  - name: Segurança / remoção emergencial
+    url: https://github.com/teogabrielofc
+    about: Para vulnerabilidades ativas, não publique exploits; contate o maintainer (@teogabrielofc) pelo GitHub.
