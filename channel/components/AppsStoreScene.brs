@@ -8,7 +8,7 @@ sub init()
     m.defaultStore = "https://raw.githubusercontent.com/teogabrielofc/miragem-apps/main/index.json"
     m.storeUrl = m.defaultStore
     m.repoUrl = "https://github.com/teogabrielofc/miragem-apps"
-    m.loadCfg()
+    loadCfg()
 
     m.storeName = "Miragem Apps"
     m.storeDesc = "Loja experimental/PoC (apps ruins) via GitHub"
@@ -142,7 +142,7 @@ sub renderAll()
         end if
     end if
     if f <> invalid then
-        f.text = "GitHub: " + m.repoUrl + " · raiz: " + m.storeUrl
+        f.text = "GitHub: " + m.repoUrl
     end if
     updateHints()
     renderRows()
@@ -181,7 +181,11 @@ sub renderRows()
         node.subtitle = r.subtitle
         node.action = r.action
         node.accent = r.accent
-        node.focused = ((not m.modalOpen) and idx = m.sel)
+        foc = false
+        if not m.modalOpen then
+            if idx = m.sel then foc = true
+        end if
+        node.focused = foc
         rg.appendChild(node)
         m.visibleRows.Push(node)
     end for
@@ -197,7 +201,11 @@ end sub
 sub updateFocusVisual()
     for i = 0 to m.visibleRows.Count() - 1
         idx = m.scroll + i
-        m.visibleRows[i].focused = ((not m.modalOpen) and idx = m.sel)
+        foc = false
+        if not m.modalOpen then
+            if idx = m.sel then foc = true
+        end if
+        m.visibleRows[i].focused = foc
     end for
 end sub
 
@@ -230,7 +238,19 @@ sub closeModal()
 end sub
 
 sub showIntro()
-    body = "Loja experimental lida do GitHub (" + m.repoUrl + ")." + Chr(10) + Chr(10) + "Os apps aqui sao RUINS/PoC: Doom NDK e Miragem NDK sao experimentais e limitados (sem YouTube/DRM, podem travar). Exigem root + superroot e nada de flash/MTD." + Chr(10) + Chr(10) + "Como baixar e instalar:" + Chr(10) + "1) Baixe o ZIP no GitHub ou adicione o index.json na Loja do Miragem (portal :8090)." + Chr(10) + "2) Instale pela Loja escolhendo um slot oculto ou um app que ja existe, ou no PC: apps.sh install <id> [slot]." + Chr(10) + "3) Canal dev / portal do dev: http://" + m.tvIp + "/plugin_install (Digest rokudev) recebe o canal dev; para os apps NDK use apps.sh install <id> dev (root+superroot)." + Chr(10) + Chr(10) + "Cima/Baixo escolhe · OK detalhes · Replay recarrega."
+    body = "Loja experimental lida do GitHub (" + m.repoUrl + ")."
+    body = body + Chr(10) + Chr(10) + "Os apps aqui sao RUINS/PoC: Doom NDK e Miragem NDK sao"
+    body = body + " experimentais e limitados (sem YouTube/DRM, podem travar)."
+    body = body + " Exigem root + superroot e nada de flash/MTD."
+    body = body + Chr(10) + Chr(10) + "Como baixar e instalar:"
+    body = body + Chr(10) + "1) Baixe o ZIP no GitHub ou adicione o index.json na Loja"
+    body = body + " do Miragem (portal :8090)."
+    body = body + Chr(10) + "2) Instale pela Loja escolhendo um slot oculto ou um app que"
+    body = body + " ja existe, ou no PC: apps.sh install <id> [slot]."
+    body = body + Chr(10) + "3) Canal dev / portal do dev: http://" + m.tvIp + "/plugin_install"
+    body = body + " (Digest rokudev) recebe o canal dev; para os apps NDK use"
+    body = body + " apps.sh install <id> dev (root+superroot)."
+    body = body + Chr(10) + Chr(10) + "Cima/Baixo escolhe · OK detalhes · Replay recarrega."
     showModal("Miragem Apps - apps ruins", body, "OK/Back fecha este popup")
 end sub
 
@@ -320,7 +340,13 @@ sub processResponse(req as Object, res as Object)
         end if
         buildRows()
         renderAll()
-        body = "Nao consegui baixar o catalogo do GitHub." + Chr(10) + Chr(10) + "Erro: " + m.errorText + Chr(10) + "URL: " + m.storeUrl + Chr(10) + Chr(10) + "Confira a internet da TV. Voce tambem pode baixar os ZIPs direto do GitHub (" + m.repoUrl + ") e instalar pela Loja do Miragem (portal :8090) ou apps.sh." + Chr(10) + Chr(10) + "Replay tenta de novo."
+        body = "Nao consegui baixar o catalogo do GitHub."
+        body = body + Chr(10) + Chr(10) + "Erro: " + m.errorText
+        body = body + Chr(10) + "URL: " + m.storeUrl
+        body = body + Chr(10) + Chr(10) + "Confira a internet da TV. Voce tambem pode"
+        body = body + " baixar os ZIPs direto do GitHub (" + m.repoUrl + ")"
+        body = body + " e instalar pela Loja do Miragem (portal :8090) ou apps.sh."
+        body = body + Chr(10) + Chr(10) + "Replay tenta de novo."
         showModal("Falha ao carregar", body, "OK/Back fecha")
     end if
     buildRows()
@@ -334,16 +360,18 @@ sub buildRows()
         nm = getStr(a, "name")
         if nm = "" then nm = aid
         ver = getStr(a, "version")
-        sub = getStr(a, "subtitle")
+        subtxt = getStr(a, "subtitle")
         pkg = getStr(a, "package")
-        if sub = "" then sub = getStr(a, "description")
-        if ver <> "" then sub = "v" + ver + " · " + sub
-        if pkg <> "" then sub = sub + " · " + pkg
-        m.rows.Push({ title: nm + "  [RUIM/PoC]", subtitle: clip(sub, 86), action: "Detalhes", tag: "app", app: a, accent: "0xFF5C43FF" })
+        if subtxt = "" then subtxt = getStr(a, "description")
+        if ver <> "" then subtxt = "v" + ver + " · " + subtxt
+        if pkg <> "" then subtxt = subtxt + " · " + pkg
+        m.rows.Push({ title: nm + "  [RUIM/PoC]", subtitle: clip(subtxt, 86), action: "Detalhes", tag: "app", app: a, accent: "0xFF5C43FF" })
     end for
-    if m.apps.Count() = 0 and not m.loading then
-        m.rows.Push({ title: "Nenhum app no catalogo", subtitle: "Veja o erro acima ou tente Replay", action: "", tag: "none", app: invalid, accent: "0x8A7C93FF" })
-    end
+    if m.apps.Count() = 0 then
+        if not m.loading then
+            m.rows.Push({ title: "Nenhum app no catalogo", subtitle: "Veja o erro acima ou tente Replay", action: "", tag: "none", app: invalid, accent: "0x8A7C93FF" })
+        end if
+    end if
     m.rows.Push({ title: "Recarregar do GitHub", subtitle: clip(m.storeUrl, 86), action: "Atualizar", tag: "reload", app: invalid, accent: "0xE3B657FF" })
     if m.sel > m.rows.Count() - 1 then m.sel = 0
 end sub
@@ -372,7 +400,18 @@ sub showApp(a as Object)
     md5 = getStr(a, "md5")
     hint = getStr(a, "target_hint")
     pkgUrl = storeBase() + url
-    body = "ID: " + aid + " · v" + ver + " · app RUIM/experimental (PoC)" + Chr(10) + Chr(10) + desc + Chr(10) + Chr(10) + "Aviso: " + warn + Chr(10) + Chr(10) + "Pacote: " + pkg + " · MD5: " + md5 + Chr(10) + "GitHub (baixar): " + pkgUrl + Chr(10) + Chr(10) + "Como instalar:" + Chr(10) + "1) Baixe o ZIP acima ou adicione o repo na Loja do Miragem (portal :8090)." + Chr(10) + "2) No PC: ROKU_HOST=<tv> bash tools/apps.sh install " + aid + " [slot]" + Chr(10) + "3) No seletor da Loja/apps.sh escolha um slot oculto ou um app existente (reversivel no remove)." + Chr(10) + "4) Canal dev / portal do dev: http://" + m.tvIp + "/plugin_install (Digest rokudev) ou apps.sh install " + aid + " dev; root+superroot obrigatorios." + Chr(10) + hint
+    body = "ID: " + aid + " · v" + ver + " · app RUIM/experimental (PoC)"
+    body = body + Chr(10) + Chr(10) + desc
+    body = body + Chr(10) + Chr(10) + "Aviso: " + warn
+    body = body + Chr(10) + Chr(10) + "Pacote: " + pkg + " · MD5: " + md5
+    body = body + Chr(10) + "GitHub (baixar): " + pkgUrl
+    body = body + Chr(10) + Chr(10) + "Como instalar:"
+    body = body + Chr(10) + "1) Baixe o ZIP acima ou adicione o repo na Loja do Miragem (portal :8090)."
+    body = body + Chr(10) + "2) No PC: ROKU_HOST=<tv> bash tools/apps.sh install " + aid + " [slot]"
+    body = body + Chr(10) + "3) No seletor da Loja/apps.sh escolha um slot oculto ou um app existente (reversivel no remove)."
+    body = body + Chr(10) + "4) Canal dev / portal do dev: http://" + m.tvIp + "/plugin_install (Digest rokudev)"
+    body = body + " ou apps.sh install " + aid + " dev; root+superroot obrigatorios."
+    body = body + Chr(10) + hint
     showModal(clip(nm, 22) + " - instalar", body, "OK/Back fecha · Replay recarrega")
 end sub
 
