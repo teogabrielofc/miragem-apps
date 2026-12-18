@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="AppsStoreScene" extends="Scene">
+    <script type="text/brightscript" uri="AppsStoreScene.brs" />
+    <children>
+        <Group id="root">
+            <Poster id="bg" width="1920" height="1080" uri="pkg:/images/bg_fhd.png" />
+            <Poster id="logo" translation="[64,26]" width="240" height="74" uri="pkg:/images/logo.png" />
+            <Label id="brand" translation="[318,38]" width="700" height="58"
+                   font="font:LargeSystemFont" color="0x372A40FF" text="Miragem Apps" />
+            <Label id="pill" translation="[1160,46]" width="700" height="38" horizAlign="right" vertAlign="center"
+                   font="font:SmallSystemFont" color="0x5F5268FF" text="loja experimental via GitHub" />
+
+            <Rectangle id="panelBg" translation="[160,150]" width="1600" height="820" color="0xFFFFFF30" />
+            <Label id="viewTitle" translation="[196,168]" width="1520" height="58"
+                   font="font:LargeSystemFont" color="0x372A40FF" text="Apps ruins (PoC)" />
+            <Label id="viewSub" translation="[196,224]" width="1520" height="30"
+                   font="font:SmallSystemFont" color="0x5F5268FF" maxLines="1" />
+            <Label id="status" translation="[196,254]" width="1520" height="28"
+                   font="font:SmallSystemFont" color="0xB04533FF" maxLines="1" />
+
+            <Group id="rows" translation="[260,292]" />
+            <Label id="empty" translation="[196,360]" width="1520" height="120"
+                   font="font:MediumSystemFont" color="0x5F5268FF" wrap="true" visible="false" />
+
+            <Label id="footer" translation="[196,912]" width="1240" height="30"
+                   font="font:SmallSystemFont" color="0x5F5268FF" maxLines="1" />
+            <Label id="hints" translation="[196,978]" width="1520" height="32" horizAlign="right"
+                   font="font:SmallSystemFont" color="0x8A7C93FF" maxLines="1" />
+
+            <Group id="modal" visible="false">
+                <Rectangle width="1920" height="1080" color="0x00000099" />
+                <Rectangle translation="[300,140]" width="1320" height="800" color="0xF6F0F4FF" />
+                <Rectangle translation="[300,140]" width="1320" height="8" color="0xFF5C43FF" />
+                <Label id="modalTitle" translation="[350,180]" width="1220" height="60"
+                       font="font:LargeSystemFont" color="0x372A40FF" maxLines="1" />
+                <Label id="modalBody" translation="[350,252]" width="1220" height="566" wrap="true"
+                       font="font:SmallSystemFont" color="0x372A40FF" />
+                <Label id="modalHint" translation="[350,858]" width="1220" height="42"
+                       font="font:SmallSystemFont" color="0x5F5268FF" maxLines="1" />
+            </Group>
+        </Group>
+        <AppsStoreTask id="task" functionName="doRequest" />
+    </children>
+</component>
