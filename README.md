@@ -1,7 +1,7 @@
 # Miragem Apps — loja experimental (apps ruins) via GitHub
 
-Loja/catálogo do **Miragem** hospedado no GitHub: **Doom NDK** e **Miragem NDK**
-(mais o canal Roku `Miragem Apps` e uma página de loja com popup de instruções).
+Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK** e **Miragem NDK**
+(consumido pela aba de loja do gerenciador Miragem / repo `index.json`).
 
 > **Aviso honesto:** os apps aqui são **experimentais / ruins (PoC)**. Rodam
 > apenas na sua TV, exigem **root + superroot** (sessão, resetam no reboot),
@@ -10,7 +10,6 @@ Loja/catálogo do **Miragem** hospedado no GitHub: **Doom NDK** e **Miragem NDK*
 
 - Catálogo (index.json):
   `https://raw.githubusercontent.com/teogabrielofc/miragem-apps/main/index.json`
-- Página da loja (GitHub Pages): `https://teogabrielofc.github.io/miragem-apps/`
 - Repositório: `https://github.com/teogabrielofc/miragem-apps`
 
 ## Catálogo
@@ -49,7 +48,7 @@ ROKU_HOST=<tv> bash tools/apps.sh install miragem         # ou 696684 / outro li
 ROKU_HOST=<tv> bash tools/apps.sh remove doom             # restaura o slot
 ```
 
-### 3) Canal dev / portal do dev
+### 3) Canal dev / portal do dev (opcional)
 
 O canal Roku **Miragem Apps** fica em `channel/` e o ZIP pronto em
 `channel/dist/miragem-apps-channel.zip`. Ele lê este `index.json` pelo GitHub,
@@ -89,7 +88,6 @@ ROKU_HOST=<tv> bash tools/zipapp.sh restore dev
 index.json                 catálogo (schema 1, mesma Loja do Miragem)
 packages/doom.zip          pacote NDK do Doom (ROKU app + bin/helpers/libDfb/WAD)
 packages/miragem-ndk.zip   pacote NDK do Miragem (app + bin/helpers/libDfb)
-index.html                 página da loja (GitHub Pages) com popup "Como instalar"
 channel/                   canal Roku BrightScript "Miragem Apps" (fonte + dist)
   manifest, config.json, source/main.brs
   components/AppsStoreScene.*, AppsRow.*, AppsStoreTask.*
