@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Miragem Apps",
-  "description": "Loja experimental/PoC do Miragem: apps NDK ruins/instaveis (Doom e Miragem NDK) hospedados no GitHub. Rodam so na sua TV, com root+superroot e por sua conta e risco.",
+  "description": "Loja experimental/PoC do Miragem: apps NDK ruins/instaveis (Doom, Miragem NDK, Quake, Fruit Ninja e Half-Life/Xash3D) hospedados no GitHub. Rodam so na sua TV, com root+superroot e por sua conta e risco.",
   "updated": "2026-12-18",
   "apps": [
     {
@@ -41,7 +41,67 @@
       "author": "Miragem",
       "experimental": true,
       "requires_root": true
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "subtitle": "Quake 1 Shareware (Episodio 1) em NDK — experimental/PoC",
+      "description": "App RUIM/experimental (PoC): port do Quake 1 Shareware v1.06 (TyrQuake 0.71 + presenter GLES2 + SDL2 Roku). Inclui o Episodio 1 completo do shareware legal (data/id1/pak0.pak, 18,7 MB) e licencas id Software/GPLv2/zlib. Pesado (~11,9 MB de ZIP), roda em 640x480 4:3 letterbox com ~30 fps via helper DirectFB; saves/config sao de sessao, sem musica CD, sem multiplayer/online e sem /slice para mirar (use /pad). So roda com root+superroot e o patch do Miragem; pode travar ou ficar lento. Instale num slot oculto seguro ou num app existente que voce nao usa (reversivel com remove/restore).",
+      "warning": "Experimental/PoC. Root+superroot obrigatorios. Pode travar, comer RAM e baguncar a sessao; nada de flash/MTD. Saves/config sao de sessao. Use slot oculto ou app que voce nao usa e por sua conta e risco.",
+      "version": "1.0.1",
+      "kind": "ndk",
+      "package": "quake.zip",
+      "url": "packages/quake.zip",
+      "size": 11887736,
+      "md5": "1f549df8228c45bcc88770f2f345e282",
+      "target": "auto",
+      "target_hint": "multi-plugin: por padrao escolhe um slot oculto seguro; no seletor da Loja/apps.sh voce pode apontar para um app existente (ex. dev) que ele e retagado em RAM e restaurado no remove",
+      "entry": "bin/quake_launcher",
+      "author": "Miragem",
+      "license": "Shareware id Software v1.06 (Episodio 1) + GPLv2 (TyrQuake) + zlib (SDL2)",
+      "experimental": true,
+      "requires_root": true
+    },
+    {
+      "id": "fruitninja",
+      "name": "Fruit Ninja",
+      "subtitle": "Fruit Ninja Bada v1.6.1 em NDK — experimental/PoC (dados NAO inclusos)",
+      "description": "App RUIM/experimental (PoC): port do Fruit Ninja (Bada v1.6.1 reimplementado + SDL2 Roku GLES2). NAO inclui os dados proprietarios FruitNinjaBada/Data v1.6.1 (~26 MB, 984 arquivos): o app exige a copia propria do usuario no pendrive em /media/RW/ext1:/fruitninja/Data, senao o launcher falha com mensagem clara. Roda em 480x320 logico escalado para 1280x720 (~32 fps no helper), com audio ALSA e controle pelo celular (/slice e /pad). Saves em /tmp/miragem/fruitninja-home sao de sessao; so roda com root+superroot e o patch do Miragem; pode travar. Instale num slot oculto seguro ou num app existente que voce nao usa (reversivel com remove/restore).",
+      "warning": "Experimental/PoC. Root+superroot obrigatorios. NAO inclui FruitNinjaBada/Data: copie seus dados legais do Bada v1.6.1 para /media/RW/ext1:/fruitninja/Data no pendrive (o pacote nao baixa nem redistribui assets). Pode travar, comer RAM e baguncar a sessao; nada de flash/MTD. Saves de sessao. Use slot oculto ou app que voce nao usa.",
+      "version": "1.0.1",
+      "kind": "ndk",
+      "package": "fruitninja.zip",
+      "url": "packages/fruitninja.zip",
+      "size": 3367996,
+      "md5": "601110fd6cda61b9273984bc5c95dab0",
+      "target": "auto",
+      "target_hint": "multi-plugin: por padrao escolhe um slot oculto seguro; no seletor da Loja/apps.sh voce pode apontar para um app existente (ex. dev) que ele e retagado em RAM e restaurado no remove",
+      "entry": "bin/fruitninja_launcher",
+      "author": "Miragem",
+      "license": "MIT (codigo do port) + Halfbrick (Fruit Ninja/assets NAO inclusos)",
+      "experimental": true,
+      "requires_root": true
+    },
+    {
+      "id": "xash3d",
+      "name": "Half-Life (Xash3D)",
+      "subtitle": "Half-Life via Xash3D FWGS em NDK — experimental/PoC (dados NAO inclusos)",
+      "description": "App RUIM/experimental (PoC): Half-Life (Xash3D FWGS + HLSDK-portable + SDL2 Roku GLES2). Os dados do Half-Life NAO sao inclusos no ZIP/repo: o usuario precisa da propria copia legal no pendrive em /media/RW/ext1:/hl/valve (ver README do app em apps/xash3d); sem isso o launcher nao inicia. O pacote leva so engine/launcher, libs do HLSDK (hl_armv7l.so/client_armv7l.so), extras.pk3 do engine, SDL2/DirectFB, icones e LICENSE-hlsdk.txt, sem DRM/Steam bypass. Roda em 640x480 letterbox (~30 fps), com audio ALSA e controle /pad e /slice; saves/config em tmpfs sao de sessao. So roda com root+superroot; pode travar. Instale num slot oculto seguro ou num app existente que voce nao usa (reversivel com remove/restore).",
+      "warning": "Experimental/PoC. Root+superroot obrigatorios. NAO inclui dados do Half-Life: use sua copia legal do jogo em /media/RW/ext1:/hl/valve no pendrive (o pacote nao distribui mapas/WADs/models/sounds nem faz bypass de DRM/Steam). Pode travar, comer RAM e baguncar a sessao; nada de flash/MTD. Saves de sessao. Use slot oculto ou app que voce nao usa.",
+      "version": "1.0.1",
+      "kind": "ndk",
+      "package": "xash3d.zip",
+      "url": "packages/xash3d.zip",
+      "size": 6921740,
+      "md5": "a44a23ea8dda89cfe3150a0b93f8a7ba",
+      "target": "auto",
+      "target_hint": "multi-plugin: por padrao escolhe um slot oculto seguro; no seletor da Loja/apps.sh voce pode apontar para um app existente (ex. dev) que ele e retagado em RAM e restaurado no remove",
+      "entry": "bin/xash3d_launcher",
+      "author": "Miragem",
+      "license": "Valve HLSDK License (LICENSE-hlsdk.txt) + GPLv3 (Xash3D FWGS) + terceiros",
+      "experimental": true,
+      "requires_root": true
     }
   ],
-  "notes": "Apps ruins/experimentais (PoC), sem DRM/assinatura/firmware. Root+superroot sao obrigatorios e de sessao (resetam no reboot). YouTube: use o app Playlet ja instalado (693751). Nada de flash/MTD/U-Boot. Repositorio: https://github.com/teogabrielofc/miragem-apps"
+  "notes": "Apps ruins/experimentais (PoC), sem DRM/assinatura/firmware. Root+superroot sao obrigatorios e de sessao (resetam no reboot). YouTube: use o app Playlet ja instalado (693751). Nada de flash/MTD/U-Boot. Half-Life (Xash3D) NAO inclui dados do jogo: use sua copia legal em /media/RW/ext1:/hl/valve. Fruit Ninja NAO inclui FruitNinjaBada/Data v1.6.1: use sua copia em /media/RW/ext1:/fruitninja/Data. Quake inclui apenas o shareware legal Episodio 1. Repositorio: https://github.com/teogabrielofc/miragem-apps"
 }

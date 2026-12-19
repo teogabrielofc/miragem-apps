@@ -1,6 +1,7 @@
 # Miragem Apps — loja experimental (apps ruins) via GitHub
 
-Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK** e **Miragem NDK**
+Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK**,
+**Miragem NDK**, **Quake** (shareware), **Fruit Ninja** e **Half-Life (Xash3D)**
 (consumido pela aba de loja do gerenciador Miragem / repo `index.json`).
 
 > **Aviso honesto:** os apps aqui são **experimentais / ruins (PoC)**. Rodam
@@ -18,8 +19,11 @@ Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK** e **Mira
 |---|---|---|---|---|---|
 | `doom` | Doom NDK | `packages/doom.zip` | 5 029 278 B | `1f362d8604a447bcf786130a12ac7e0f` | Port do Doom em NDK. Pesado, experimental e meio ruim; root+superroot. |
 | `miragem` | Miragem NDK | `packages/miragem-ndk.zip` | 2 293 189 B | `19a58726c1b02faa8fc70fd2e07d49f7` | Miragem em NDK nativo. UI própria simples/feia, sem YouTube (use Playlet 693751); root+superroot. |
+| `quake` | Quake | `packages/quake.zip` | 11 887 736 B | `1f549df8228c45bcc88770f2f345e282` | Quake 1 Shareware v1.06 (Episódio 1 legal incluído, TyrQuake + SDL2 Roku). Experimental; ~30 fps 640x480; saves de sessão; root+superroot. |
+| `fruitninja` | Fruit Ninja | `packages/fruitninja.zip` | 3 367 996 B | `601110fd6cda61b9273984bc5c95dab0` | Fruit Ninja (Bada v1.6.1 + SDL2 Roku). **NÃO inclui `FruitNinjaBada/Data` v1.6.1**; exige a cópia própria no pendrive em `/media/RW/ext1:/fruitninja/Data`. Experimental; root+superroot. |
+| `xash3d` | Half-Life (Xash3D) | `packages/xash3d.zip` | 6 921 740 B | `a44a23ea8dda89cfe3150a0b93f8a7ba` | Half-Life via Xash3D FWGS + HLSDK-portable + SDL2 Roku. **NÃO inclui os dados do Half-Life** (nem mapas/WADs/models/sounds): exige a cópia legal do usuário no pendrive em `/media/RW/ext1:/hl/valve`. Sem DRM/Steam bypass; experimental; root+superroot. |
 
-Ambos são `kind: "ndk"`, `target: "auto"`: o instalador escolhe um **slot oculto
+Todos são `kind: "ndk"`, `target: "auto"`: o instalador escolhe um **slot oculto
 seguro** (tema/screensaver, ex. `696778` → `696778mir`) ou você escolhe **um app
 que já existe** no seletor de slot (ex. `dev`); o slot é retagado em RAM e
 restaurado em `remove`/`restore`. Nada é gravado em partição/flash.
@@ -86,6 +90,9 @@ cd miragem-repo
 ROKU_HOST=<tv> bash tools/apps.sh install doom            # slot oculto seguro
 ROKU_HOST=<tv> bash tools/apps.sh install doom 696684     # slot escolhido
 ROKU_HOST=<tv> bash tools/apps.sh install miragem         # ou 696684 / outro livre
+ROKU_HOST=<tv> bash tools/apps.sh install quake            # shareware Episodio 1 incluido
+ROKU_HOST=<tv> bash tools/apps.sh install fruitninja       # exige /media/RW/ext1:/fruitninja/Data
+ROKU_HOST=<tv> bash tools/apps.sh install xash3d           # exige /media/RW/ext1:/hl/valve
 ROKU_HOST=<tv> bash tools/apps.sh remove doom             # restaura o slot
 ```
 
@@ -119,9 +126,10 @@ ROKU_HOST=<tv> bash tools/zipapp.sh restore dev
 > executado pelo `apps.sh install <id>` (o pacote do app já vai com os helpers
 > corrigidos, inclusive `mmap64` do DirectFB).
 >
-> Para baixar na mão: abra `packages/doom.zip` ou `packages/miragem-ndk.zip` no
+> Para baixar na mão: abra `packages/doom.zip`, `packages/miragem-ndk.zip`,
+> `packages/quake.zip`, `packages/fruitninja.zip` ou `packages/xash3d.zip` no
 > GitHub (botão **Download**) ou use
-> `curl -LO https://raw.githubusercontent.com/teogabrielofc/miragem-apps/main/packages/doom.zip`.
+> `curl -LO https://raw.githubusercontent.com/teogabrielofc/miragem-apps/main/packages/<arquivo>.zip`.
 
 ## Estrutura
 
@@ -129,6 +137,9 @@ ROKU_HOST=<tv> bash tools/zipapp.sh restore dev
 index.json                 catálogo (schema 1, mesma Loja do Miragem)
 packages/doom.zip          pacote NDK do Doom (ROKU app + bin/helpers/libDfb/WAD)
 packages/miragem-ndk.zip   pacote NDK do Miragem (app + bin/helpers/libDfb)
+packages/quake.zip         pacote NDK do Quake 1 Shareware v1.06 (Episodio 1)
+packages/fruitninja.zip    pacote NDK do Fruit Ninja (SEM FruitNinjaBada/Data)
+packages/xash3d.zip        pacote NDK do Half-Life/Xash3D (SEM dados do Half-Life)
 channel/                   canal Roku BrightScript "Miragem Apps" (fonte + dist)
   manifest, config.json, source/main.brs
   components/AppsStoreScene.*, AppsRow.*, AppsStoreTask.*
@@ -150,5 +161,9 @@ tools/validate_repo.py     validador local/CI (Python 3 stdlib)
   DRM/assinatura, sem YouTube, sujeitos a travar. Use slots ocultos ou apps que
   você não usa e mantenha backups/originais do LinkDB (o `remove` restaura).
 - Nada de flash/MTD/U-Boot/atualização de firmware; não use em TV de terceiros.
-- `DOOM1.WAD` é shareware (uso local). DirectFB/libDfb vem do pacote Ginga da
-  própria TV; não redistribua firmware da Roku.
+- `DOOM1.WAD` e o `pak0.pak` do Quake 1 Shareware v1.06 (Episódio 1) são
+  shareware redistribuíveis sob suas licenças; os dados proprietários do
+  **Half-Life** (`/media/RW/ext1:/hl/valve`) e do **Fruit Ninja**
+  (`/media/RW/ext1:/fruitninja/Data`) **não** estão neste repositório nem nos
+  ZIPs: use a sua própria cópia legal no pendrive. DirectFB/libDfb vem do
+  pacote Ginga da própria TV; não redistribua firmware da Roku.
