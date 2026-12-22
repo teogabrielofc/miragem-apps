@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Miragem Apps",
-  "description": "Loja do Miragem: apps NDK experimentais/PoC (Doom, Miragem NDK, Quake, Fruit Ninja e Half-Life/Xash3D) e o app de privacidade Miragem Privacy (Dumb TV: bloqueia ACR/telemetria/anuncios/voz/update automatico), hospedados no GitHub. Rodam so na sua TV, com root+superroot e por sua conta e risco.",
+  "description": "Loja do Miragem: apps NDK experimentais/PoC (Doom, Miragem NDK, Quake, Fruit Ninja e Half-Life/Xash3D) e o app de privacidade Miragem Privacy 1.0.2 (Dumb TV, repo próprio teogabrielofc/miragem-privacy: LinkDB persistente no NVRAM, firewall/hosts de sessão, apps/casting/ECP/SSH continuam). Rodam so na sua TV, com root+superroot e por sua conta e risco.",
   "updated": "2026-12-22",
   "apps": [
     {
@@ -105,22 +105,24 @@
     {
       "id": "privacy",
       "name": "Miragem Privacy",
-      "subtitle": "Dumb TV: bloqueia ACR, telemetria, anúncios, voz e updates automáticos",
-      "description": "App separado de privacidade/hardening (BrightScript/SceneGraph + agente root via /api/tweaks/run): bloqueia ACR/DAI, rastreio de anúncios, logs/telemetria, analytics, voz e atualizações automáticas do Roku OS com firewall (IPv4+IPv6), hosts/DNS local e ajustes LinkDB. Mantém apps de streaming, Loja, casting/AirPlay/HomeKit, DIAL, SSDP, mDNS, ECP 8060, manager 8090, SSH 22 e shell 2222. Tudo em sessão/RAM; nada de firmware/MTD/flash. Use slot oculto seguro e remova para restaurar o original.",
-      "warning": "Requer root+superroot ativos (sessão). Root/superroot, firewall e hosts são RAM e resetam no reboot; reabra o app (ou Miragem + este app) após reativar root+superroot. Teste em janela de manutenção: o restore mexe em mounts (/etc/hosts) e já coincidiu com reboot durante a validação; mantenha o Miragem à mão para reativar root. Não use em TV de terceiros sem autorização; o manager 8090 já expõe API local de root.",
-      "version": "1.0.1",
+      "subtitle": "Dumb TV: bloqueia ACR, telemetria, anúncios, voz e updates automáticos (LinkDB persistente no NVRAM)",
+      "description": "App separado de privacidade/hardening (BrightScript/SceneGraph + agente root via /api/tweaks/run; código em github.com/teogabrielofc/miragem-privacy): bloqueia ACR/DAI, rastreio de anúncios, logs/telemetria, analytics, voz e atualizações automáticas do Roku OS. As 11 chaves do LinkDB (ACR/AdID/voz/HbbTV/BT auto-update) são PERSISTENTES no /nvram/system.conf.db real (yaffs) via bind alias, com backup/restore; firewall IPv4+IPv6 (72 regras) e hosts/DNS local são de sessão/RAM. Mantém apps de streaming, Loja, casting/AirPlay/HomeKit, DIAL, SSDP, mDNS, ECP 8060, manager 8090, SSH 22 e shell 2222. Requer root+superroot de sessão; após reboot reabra o app para reativar firewall/hosts (o LinkDB permanece). Use slot oculto seguro; remove/restore do apps.sh (Miragem 1.2.8+) restaura o LinkDB real.",
+      "warning": "Requer root+superroot ativos (sessão) e manager 8090. LinkDB persiste no NVRAM real (yaffs) até você usar Desativar/restaurar ou remover o app (hook do apps.sh 1.2.8+); firewall/hosts/DNS resetam no reboot e precisam reabrir o app. O restore completo mexe em mounts (/etc/hosts) e já coincidiu com reboot durante a validação: use em janela de manutenção e mantenha o Miragem à mão. Não use em TV de terceiros sem autorização; o manager 8090 expõe API local de root.",
+      "version": "1.0.2",
       "kind": "app",
       "package": "miragem-privacy.zip",
       "url": "packages/miragem-privacy.zip",
-      "size": 337930,
-      "md5": "29fa309b906dea231dded4dfdbd1e142",
+      "size": 339865,
+      "md5": "8da7fbccab5254f98c8d0b543b83d425",
       "target": "auto",
       "target_hint": "slot oculto seguro (ex.: 709724/696684/696832/55545); remove restaura o tema/screensaver original do slot",
       "entry": "source/main.brs",
       "author": "Miragem",
       "experimental": false,
-      "requires_root": true
+      "requires_root": true,
+      "repo": "https://github.com/teogabrielofc/miragem-privacy",
+      "homepage": "https://github.com/teogabrielofc/miragem-privacy"
     }
   ],
-  "notes": "Apps ruins/experimentais (PoC), sem DRM/assinatura/firmware. Root+superroot sao obrigatorios e de sessao (resetam no reboot). YouTube: use o app Playlet ja instalado (693751). Nada de flash/MTD/U-Boot. Half-Life (Xash3D) NAO inclui dados do jogo: use sua copia legal em /media/RW/ext1:/hl/valve. Fruit Ninja NAO inclui FruitNinjaBada/Data v1.6.1: use sua copia em /media/RW/ext1:/fruitninja/Data. Quake inclui apenas o shareware legal Episodio 1. Repositorio: https://github.com/teogabrielofc/miragem-apps | 2026-12-22: adicionado Miragem Privacy 1.0.1 (Dumb TV; BrightScript/SceneGraph + agente root, firewall IPv4+IPv6, hosts/DNS, LinkDB; apps/casting/ECP/SSH continuam; sessao/RAM; restore em janela de manutencao)."
+  "notes": "Apps ruins/experimentais (PoC), sem DRM/assinatura/firmware. Root+superroot sao obrigatorios e de sessao (resetam no reboot). YouTube: use o app Playlet ja instalado (693751). Nada de flash/MTD/U-Boot. Half-Life (Xash3D) NAO inclui dados do jogo: use sua copia legal em /media/RW/ext1:/hl/valve. Fruit Ninja NAO inclui FruitNinjaBada/Data v1.6.1: use sua copia em /media/RW/ext1:/fruitninja/Data. Quake inclui apenas o shareware legal Episodio 1. Repositorio: https://github.com/teogabrielofc/miragem-apps | 2026-12-22: adicionado Miragem Privacy 1.0.1 (Dumb TV; BrightScript/SceneGraph + agente root, firewall IPv4+IPv6, hosts/DNS, LinkDB; apps/casting/ECP/SSH continuam; sessao/RAM; restore em janela de manutencao). | 2026-12-22: Miragem Privacy 1.0.2 (LinkDB persistente no NVRAM real; firewall/hosts de sessao; app movido para github.com/teogabrielofc/miragem-privacy)."
 }

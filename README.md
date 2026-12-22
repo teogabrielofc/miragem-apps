@@ -2,8 +2,9 @@
 
 Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK**,
 **Miragem NDK**, **Quake** (shareware), **Fruit Ninja**, **Half-Life (Xash3D)**
-e o app de privacidade **Miragem Privacy** (Dumb TV: bloqueia ACR/telemetria/
-anúncios/voz/update automático; mantém apps/casting/ECP/SSH).
+e o app de privacidade **Miragem Privacy** (Dumb TV, repo próprio
+`teogabrielofc/miragem-privacy`: bloqueia ACR/telemetria/anúncios/voz/update,
+LinkDB persistente no NVRAM; mantém apps/casting/ECP/SSH).
 (consumido pela aba de loja do gerenciador Miragem / repo `index.json`).
 
 > **Aviso honesto:** os apps aqui são **experimentais / ruins (PoC)**. Rodam
@@ -24,7 +25,7 @@ anúncios/voz/update automático; mantém apps/casting/ECP/SSH).
 | `quake` | Quake | `packages/quake.zip` | 11 887 736 B | `1f549df8228c45bcc88770f2f345e282` | Quake 1 Shareware v1.06 (Episódio 1 legal incluído, TyrQuake + SDL2 Roku). Experimental; ~30 fps 640x480; saves de sessão; root+superroot. |
 | `fruitninja` | Fruit Ninja | `packages/fruitninja.zip` | 3 367 996 B | `601110fd6cda61b9273984bc5c95dab0` | Fruit Ninja (Bada v1.6.1 + SDL2 Roku). **NÃO inclui `FruitNinjaBada/Data` v1.6.1**; exige a cópia própria no pendrive em `/media/RW/ext1:/fruitninja/Data`. Experimental; root+superroot. |
 | `xash3d` | Half-Life (Xash3D) | `packages/xash3d.zip` | 6 921 740 B | `a44a23ea8dda89cfe3150a0b93f8a7ba` | Half-Life via Xash3D FWGS + HLSDK-portable + SDL2 Roku. **NÃO inclui os dados do Half-Life** (nem mapas/WADs/models/sounds): exige a cópia legal do usuário no pendrive em `/media/RW/ext1:/hl/valve`. Sem DRM/Steam bypass; experimental; root+superroot. |
-| `privacy` | Miragem Privacy | `packages/miragem-privacy.zip` | 337 930 B | `29fa309b906dea231dded4dfdbd1e142` | App BrightScript/SceneGraph “Dumb TV” 1.0.1: bloqueia ACR/DAI, logs/telemetria, anúncios, voz e updates automáticos via hosts/DNS local, firewall IPv4+IPv6 e LinkDB; mantém apps/casting/ECP/SSH. Requer root+superroot (sessão); restore em janela de manutenção. |
+| `privacy` | Miragem Privacy | `packages/miragem-privacy.zip` | 339 865 B | `8da7fbccab5254f98c8d0b543b83d425` | App BrightScript/SceneGraph “Dumb TV” 1.0.2 (repo próprio: github.com/teogabrielofc/miragem-privacy): bloqueia ACR/DAI, logs/telemetria, anúncios, voz e updates automáticos; **LinkDB persistente no NVRAM real** (11 chaves, backup/restore) + firewall IPv4+IPv6/hosts/DNS de sessão; mantém apps/casting/ECP/SSH. Requer root+superroot; restore completo em janela de manutenção. |
 
 Todos são `kind: "ndk"`, `target: "auto"`: o instalador escolhe um **slot oculto
 seguro** (tema/screensaver, ex. `696778` → `696778mir`) ou você escolhe **um app
