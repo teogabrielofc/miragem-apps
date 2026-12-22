@@ -1,7 +1,9 @@
 # Miragem Apps — loja experimental (apps ruins) via GitHub
 
 Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK**,
-**Miragem NDK**, **Quake** (shareware), **Fruit Ninja** e **Half-Life (Xash3D)**
+**Miragem NDK**, **Quake** (shareware), **Fruit Ninja**, **Half-Life (Xash3D)**
+e o app de privacidade **Miragem Privacy** (Dumb TV: bloqueia ACR/telemetria/
+anúncios/voz/update automático; mantém apps/casting/ECP/SSH).
 (consumido pela aba de loja do gerenciador Miragem / repo `index.json`).
 
 > **Aviso honesto:** os apps aqui são **experimentais / ruins (PoC)**. Rodam
@@ -22,6 +24,7 @@ Catálogo/loja de apps do **Miragem** hospedado no GitHub: **Doom NDK**,
 | `quake` | Quake | `packages/quake.zip` | 11 887 736 B | `1f549df8228c45bcc88770f2f345e282` | Quake 1 Shareware v1.06 (Episódio 1 legal incluído, TyrQuake + SDL2 Roku). Experimental; ~30 fps 640x480; saves de sessão; root+superroot. |
 | `fruitninja` | Fruit Ninja | `packages/fruitninja.zip` | 3 367 996 B | `601110fd6cda61b9273984bc5c95dab0` | Fruit Ninja (Bada v1.6.1 + SDL2 Roku). **NÃO inclui `FruitNinjaBada/Data` v1.6.1**; exige a cópia própria no pendrive em `/media/RW/ext1:/fruitninja/Data`. Experimental; root+superroot. |
 | `xash3d` | Half-Life (Xash3D) | `packages/xash3d.zip` | 6 921 740 B | `a44a23ea8dda89cfe3150a0b93f8a7ba` | Half-Life via Xash3D FWGS + HLSDK-portable + SDL2 Roku. **NÃO inclui os dados do Half-Life** (nem mapas/WADs/models/sounds): exige a cópia legal do usuário no pendrive em `/media/RW/ext1:/hl/valve`. Sem DRM/Steam bypass; experimental; root+superroot. |
+| `privacy` | Miragem Privacy | `packages/miragem-privacy.zip` | 337 930 B | `29fa309b906dea231dded4dfdbd1e142` | App BrightScript/SceneGraph “Dumb TV” 1.0.1: bloqueia ACR/DAI, logs/telemetria, anúncios, voz e updates automáticos via hosts/DNS local, firewall IPv4+IPv6 e LinkDB; mantém apps/casting/ECP/SSH. Requer root+superroot (sessão); restore em janela de manutenção. |
 
 Todos são `kind: "ndk"`, `target: "auto"`: o instalador escolhe um **slot oculto
 seguro** (tema/screensaver, ex. `696778` → `696778mir`) ou você escolhe **um app
@@ -93,6 +96,7 @@ ROKU_HOST=<tv> bash tools/apps.sh install miragem         # ou 696684 / outro li
 ROKU_HOST=<tv> bash tools/apps.sh install quake            # shareware Episodio 1 incluido
 ROKU_HOST=<tv> bash tools/apps.sh install fruitninja       # exige /media/RW/ext1:/fruitninja/Data
 ROKU_HOST=<tv> bash tools/apps.sh install xash3d           # exige /media/RW/ext1:/hl/valve
+ROKU_HOST=<tv> bash tools/apps.sh install privacy          # Miragem Privacy (Dumb TV)
 ROKU_HOST=<tv> bash tools/apps.sh remove doom             # restaura o slot
 ```
 
